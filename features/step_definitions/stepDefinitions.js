@@ -1,32 +1,23 @@
-// https://cucumber.io/docs/guides/10-minute-tutorial
+import { Given, When, Then } from '@cucumber/cucumber';
+import assert from 'assert';
 
-const assert = require("assert");
-const { Given, When, Then } = require("@cucumber/cucumber");
+Given('the login page is open', async function () {
+  // open login page
+});
 
-function isItFriday(today) {
-  if (today === "Friday") {
-    return "TGIF";
-  } else {
-    return "Nope";
+When(
+  'the user logs in with {string} and {string}',
+  async function (username, password) {
+    this.loginResult =
+      username.startsWith('valid') && password === 'correct_pwd'
+        ? 'success'
+        : 'failure';
   }
-}
+);
 
-Given("today is Sunday", function () {
-  this.today = "Sunday";
-});
-
-Given("today is Friday", function () {
-  this.today = "Friday";
-});
-
-Given("today is {string}", function (givenDay) {
-  this.today = givenDay;
-});
-
-When("I ask whether it's Friday yet", function () {
-  this.actualAnswer = isItFriday(this.today);
-});
-
-Then("I should be told {string}", function (expectedAnswer) {
-  assert.strictEqual(this.actualAnswer, expectedAnswer);
-});
+Then(
+  'the login result should be {string}',
+  async function (expectedResult) {
+    assert.strictEqual(this.loginResult, expectedResult);
+  }
+);
